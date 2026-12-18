@@ -5,18 +5,62 @@ import { brandElements } from '../data/elements'
 import { useLanguage } from '../i18n/LanguageContext'
 import { asset } from '../lib/asset'
 
-const tiles = [
-  { src: brandElements.interiorFurniture, className: 'g-wide', cutout: true },
-  { src: brandElements.fitoutKitchen, className: 'g-mid', cutout: false },
-  { src: brandElements.livingRoom, className: 'g-mid', cutout: false },
-  { src: brandElements.exhibitionBooth, className: 'g-tall', cutout: false },
-  { src: brandElements.diningRoom, className: 'g-mid', cutout: false },
-  { src: brandElements.interiorLounge, className: 'g-mid', cutout: false },
-  { src: brandElements.aboutVest, className: 'g-wide', cutout: true },
+type Tile = {
+  src: string
+  cutout: boolean
+  label: { en: string; ar: string }
+}
+
+const tiles: Tile[] = [
+  {
+    src: brandElements.interiorFurniture,
+    cutout: true,
+    label: { en: 'Interior Design', ar: 'تصميم داخلي' },
+  },
+  {
+    src: brandElements.fitoutKitchen,
+    cutout: false,
+    label: { en: 'Fit-Out Solutions', ar: 'التشطيب والتجهيز' },
+  },
+  {
+    src: brandElements.livingRoom,
+    cutout: false,
+    label: { en: 'Living Spaces', ar: 'مساحات معيشة' },
+  },
+  {
+    src: brandElements.exhibitionBooth,
+    cutout: true,
+    label: { en: 'Exhibitions & Booths', ar: 'المعارض والأجنحة' },
+  },
+  {
+    src: brandElements.diningRoom,
+    cutout: false,
+    label: { en: 'Dining Spaces', ar: 'مساحات طعام' },
+  },
+  {
+    src: brandElements.interiorLounge,
+    cutout: false,
+    label: { en: 'Reception & Lobbies', ar: 'الاستقبال والبهو' },
+  },
 ]
 
+const featureTile: Tile = {
+  src: brandElements.aboutVest,
+  cutout: true,
+  label: { en: 'Our On-Site Team', ar: 'فريق التنفيذ بالموقع' },
+}
+
+function GalleryTile({ tile, label }: { tile: Tile; label: string }) {
+  return (
+    <figure className={`gallery-tile${tile.cutout ? ' gallery-tile--cutout' : ''}`}>
+      <img src={asset(tile.src)} alt={label} loading="lazy" />
+      <figcaption>{label}</figcaption>
+    </figure>
+  )
+}
+
 export function Projects() {
-  const { t } = useLanguage()
+  const { t, locale } = useLanguage()
 
   return (
     <>
@@ -35,16 +79,20 @@ export function Projects() {
             <h2>{t.projects.galleryTitle}</h2>
           </Reveal>
           <div className="gallery-grid">
-            {tiles.map((tile) => (
-              <Reveal key={tile.src} as="article">
-                <figure
-                  className={`${tile.className}${tile.cutout ? ' gallery-cutout' : ''}`}
-                >
-                  <img src={asset(tile.src)} alt="" />
-                </figure>
+            {tiles.map((tile, index) => (
+              <Reveal
+                key={tile.src}
+                as="article"
+                className="gallery-item"
+                delay={((index % 3) + 1) as 1 | 2 | 3}
+              >
+                <GalleryTile tile={tile} label={tile.label[locale]} />
               </Reveal>
             ))}
           </div>
+          <Reveal as="article" className="gallery-feature">
+            <GalleryTile tile={featureTile} label={featureTile.label[locale]} />
+          </Reveal>
         </div>
       </section>
 

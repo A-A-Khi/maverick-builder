@@ -28,7 +28,7 @@ export const serviceVisuals: Record<
 > = {
   interior: { media: brandElements.interiorFurniture, kind: 'cutout' },
   fitout: { media: brandElements.fitoutKitchen, kind: 'photo' },
-  exhibition: { media: brandElements.exhibitionBooth, kind: 'photo' },
+  exhibition: { media: brandElements.exhibitionBooth, kind: 'cutout' },
   events: { media: brandElements.diningRoom, kind: 'photo' },
   renovation: { media: brandElements.livingRoom, kind: 'photo' },
 }
