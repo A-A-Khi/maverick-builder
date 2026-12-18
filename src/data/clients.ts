@@ -2,34 +2,31 @@ export type ClientLogo = {
   id: string
   src: string
   name: string
-  /** Card surface: dark teal (white logos) or cream (color logos) */
+  /** Card surface: dark teal (white/gold marks) or white (color marks) */
   tone: 'light' | 'dark'
 }
 
 /**
- * Controllable client marks from عناصر/8.svg
- * Dark row ≈ brochure dark band; light row ≈ cream band.
+ * Client marks extracted from the Canva brochure design (page 13,
+ * "SELECTED CLIENTS & PROJECTS"), each cropped from its own element
+ * with a transparent background — in brochure reading order.
  */
 export const clientLogos: ClientLogo[] = [
-  // Dark band — white marks
-  { id: 'bmw', src: 'assets/clients/logo-01.png', name: 'BMW Group', tone: 'dark' },
-  { id: 'alraneem-w', src: 'assets/clients/logo-02.png', name: 'AlRaneem International Private School', tone: 'dark' },
-  { id: 'ghso', src: 'assets/clients/logo-04.png', name: 'Green Hydrogen Summit Oman', tone: 'dark' },
-  { id: 'housing-w', src: 'assets/clients/logo-06.png', name: 'Ministry of Housing and Urban Planning', tone: 'dark' },
-  { id: 'energy', src: 'assets/clients/logo-07.png', name: 'Ministry of Energy and Minerals', tone: 'dark' },
-  { id: 'doubletree-w', src: 'assets/clients/logo-08.png', name: 'DoubleTree by Hilton', tone: 'dark' },
-  { id: 'omran', src: 'assets/clients/logo-09.png', name: 'Omran', tone: 'dark' },
-  { id: 'otaxi', src: 'assets/clients/logo-10.png', name: 'Otaxi', tone: 'dark' },
-  { id: 'pdo', src: 'assets/clients/logo-11.png', name: 'Petroleum Development Oman', tone: 'dark' },
-  { id: 'ara', src: 'assets/clients/logo-12.png', name: 'ARA Petroleum', tone: 'dark' },
-  { id: 'takhzeen', src: 'assets/clients/logo-23.png', name: 'Takhzeen', tone: 'dark' },
+  // Brochure top row — color marks on light cards
+  { id: 'ministry-energy', src: 'assets/clients/ministry-energy-minerals.png', name: 'Ministry of Energy and Minerals', tone: 'light' },
+  { id: 'ministry-housing', src: 'assets/clients/ministry-housing.png', name: 'Ministry of Housing and Urban Planning', tone: 'light' },
+  { id: 'al-ahly-sabbour', src: 'assets/clients/al-ahly-sabbour.png', name: 'Al Ahly Sabbour Developments', tone: 'light' },
+  { id: 'arab-iron-steel', src: 'assets/clients/arab-iron-steel.png', name: 'Arab Iron and Steel Union', tone: 'light' },
+  { id: 'ara-petroleum', src: 'assets/clients/ara-petroleum.png', name: 'ARA Petroleum', tone: 'light' },
+  { id: 'bmw-group', src: 'assets/clients/bmw-group.png', name: 'BMW Group', tone: 'light' },
+  { id: 'alraneem', src: 'assets/clients/alraneem.png', name: 'AlRaneem International Private School', tone: 'light' },
 
-  // Light band — color marks
-  { id: 'alraneem', src: 'assets/clients/logo-14.png', name: 'AlRaneem International Private School', tone: 'light' },
-  { id: 'sabbour', src: 'assets/clients/logo-15.png', name: 'Al Ahly Sabbour Developments', tone: 'light' },
-  { id: 'housing', src: 'assets/clients/logo-18.png', name: 'Ministry of Housing and Urban Planning', tone: 'light' },
-  { id: 'sharmax', src: 'assets/clients/logo-19.png', name: 'Sharmax', tone: 'light' },
-  { id: 'haitham', src: 'assets/clients/logo-20.png', name: 'Sultan Haitham City', tone: 'light' },
-  { id: 'iron', src: 'assets/clients/logo-21.png', name: 'Oman Iron and Steel', tone: 'light' },
-  { id: 'partner', src: 'assets/clients/logo-24.png', name: 'Partner', tone: 'light' },
+  // Brochure dark band — white/gold marks on dark teal cards
+  { id: 'doubletree-hilton', src: 'assets/clients/doubletree-hilton.png', name: 'DoubleTree by Hilton', tone: 'dark' },
+  { id: 'takhzeen', src: 'assets/clients/takhzeen.png', name: 'Takhzeen', tone: 'dark' },
+  { id: 'omran', src: 'assets/clients/omran.png', name: 'Omran', tone: 'dark' },
+  { id: 'sultan-haitham', src: 'assets/clients/sultan-haitham.png', name: 'Sultan Haitham City', tone: 'dark' },
+  { id: 'green-hydrogen', src: 'assets/clients/green-hydrogen-oman.png', name: 'Green Hydrogen Summit Oman', tone: 'dark' },
+  { id: 'sharmax', src: 'assets/clients/sharmax.png', name: 'Sharmax', tone: 'dark' },
+  { id: 'otaxi', src: 'assets/clients/otaxi.png', name: 'Otaxi', tone: 'dark' },
 ]

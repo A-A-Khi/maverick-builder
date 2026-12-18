@@ -27,6 +27,7 @@ dist-ssr
 _brochure_*.png
 _logo_preview.png
 _vite_tmp
+_canva_logos/
 
 # Large source design files (web assets live in public/)
 كل الصفحات/
