@@ -957,10 +957,12 @@ html[dir='rtl'] .hero-brand {
 .gallery-feature .gallery-tile {
   aspect-ratio: auto;
   height: clamp(320px, 44vw, 520px);
+  display: block;
 }
 
 .gallery-feature .gallery-tile img {
   padding: 1.5rem;
+  max-height: 100%;
 }
 
 .clients-panel {
