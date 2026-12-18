@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../i18n/LanguageContext'
+import { asset } from '../lib/asset'
 
 export function Footer() {
   const { t } = useLanguage()
@@ -11,7 +12,7 @@ export function Footer() {
         <div className="footer-grid">
           <div className="footer-brand">
             <img
-              src="/assets/logo/maverick-logo-white.svg"
+              src={asset('assets/logo/maverick-logo-white.svg')}
               alt={t.meta.siteName}
               className="footer-logo"
             />

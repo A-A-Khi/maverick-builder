@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { useLanguage } from '../i18n/LanguageContext'
+import { asset } from '../lib/asset'
 
 const links = [
   { to: '/', key: 'home' as const },
@@ -37,7 +38,7 @@ export function Header() {
       <div className="container header-inner">
         <Link to="/" className="brand-link" aria-label={t.meta.siteName}>
           <img
-            src="/assets/logo/maverick-logo.svg"
+            src={asset('assets/logo/maverick-logo.svg')}
             alt={t.meta.siteName}
             className="brand-logo"
           />

@@ -1,12 +1,13 @@
 import { Reveal } from '../components/Reveal'
 import { useLanguage } from '../i18n/LanguageContext'
+import { asset } from '../lib/asset'
 
 const mediaById: Record<string, string> = {
-  interior: '/assets/images/service-interior.jpg',
-  fitout: '/assets/images/service-fitout-gallery.jpg',
-  exhibition: '/assets/images/service-exhibition-gallery.jpg',
-  events: '/assets/images/service-events-gallery.jpg',
-  renovation: '/assets/images/service-renovation.jpg',
+  interior: 'assets/images/service-interior.jpg',
+  fitout: 'assets/images/service-fitout-gallery.jpg',
+  exhibition: 'assets/images/service-exhibition-gallery.jpg',
+  events: 'assets/images/service-events-gallery.jpg',
+  renovation: 'assets/images/service-renovation.jpg',
 }
 
 export function Services() {
@@ -37,7 +38,7 @@ export function Services() {
                   <p>{item.description}</p>
                 </div>
                 <div className="service-feature-media">
-                  <img src={mediaById[item.id]} alt={item.title} />
+                  <img src={asset(mediaById[item.id])} alt={item.title} />
                 </div>
               </article>
             </Reveal>

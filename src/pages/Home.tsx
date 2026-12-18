@@ -1,13 +1,15 @@
+import type { CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { Reveal } from '../components/Reveal'
 import { useLanguage } from '../i18n/LanguageContext'
+import { asset } from '../lib/asset'
 
 const gallery = [
-  '/assets/images/gallery-1.jpg',
-  '/assets/images/gallery-2.jpg',
-  '/assets/images/gallery-3.jpg',
-  '/assets/images/gallery-4.jpg',
-  '/assets/images/gallery-5.jpg',
+  'assets/images/gallery-1.jpg',
+  'assets/images/gallery-2.jpg',
+  'assets/images/gallery-3.jpg',
+  'assets/images/gallery-4.jpg',
+  'assets/images/gallery-5.jpg',
 ]
 
 export function Home() {
@@ -16,7 +18,14 @@ export function Home() {
 
   return (
     <>
-      <section className="hero">
+      <section
+        className="hero"
+        style={
+          {
+            ['--mb-hero-image' as string]: `url(${asset('assets/images/hero-cover.jpg')})`,
+          } as CSSProperties
+        }
+      >
         <div className="container hero-inner">
           <div>
             <p className="eyebrow" style={{ color: 'var(--mb-orange)' }}>
@@ -48,7 +57,7 @@ export function Home() {
         </div>
         <div className="container-wide hero-strip" aria-hidden="true">
           {gallery.map((src) => (
-            <img key={src} src={src} alt="" />
+            <img key={src} src={asset(src)} alt="" />
           ))}
         </div>
       </section>
@@ -122,7 +131,7 @@ export function Home() {
           <Reveal>
             <div className="clients-panel">
               <img
-                src="/assets/images/clients.jpg"
+                src={asset('assets/images/clients.jpg')}
                 alt={t.home.clientsTitle}
               />
             </div>
@@ -130,7 +139,14 @@ export function Home() {
         </div>
       </section>
 
-      <section className="cta-band">
+      <section
+        className="cta-band"
+        style={
+          {
+            ['--mb-cta-image' as string]: `url(${asset('assets/images/cta.jpg')})`,
+          } as CSSProperties
+        }
+      >
         <div className="container">
           <Reveal>
             <h2>{t.home.ctaTitle}</h2>

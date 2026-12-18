@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Reveal } from '../components/Reveal'
 import { useLanguage } from '../i18n/LanguageContext'
+import { asset } from '../lib/asset'
 
 export function About() {
   const { t } = useLanguage()
@@ -20,7 +21,7 @@ export function About() {
           <Reveal>
             <div className="split-media">
               <img
-                src="/assets/images/about-vest.jpg"
+                src={asset('assets/images/about-vest.jpg')}
                 alt={t.about.slogan}
               />
             </div>
@@ -59,7 +60,7 @@ export function About() {
           <Reveal delay={1}>
             <div className="split-media">
               <img
-                src="/assets/images/why-us.jpg"
+                src={asset('assets/images/why-us.jpg')}
                 alt={t.about.coverageTitle}
               />
             </div>
