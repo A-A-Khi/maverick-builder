@@ -1,16 +1,10 @@
 import type { CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
+import { ClientsGrid } from '../components/ClientsGrid'
 import { Reveal } from '../components/Reveal'
+import { brandElements, serviceVisuals } from '../data/elements'
 import { useLanguage } from '../i18n/LanguageContext'
 import { asset } from '../lib/asset'
-
-const gallery = [
-  'assets/images/gallery-1.jpg',
-  'assets/images/gallery-2.jpg',
-  'assets/images/gallery-3.jpg',
-  'assets/images/gallery-4.jpg',
-  'assets/images/gallery-5.jpg',
-]
 
 export function Home() {
   const { t, locale } = useLanguage()
@@ -18,14 +12,7 @@ export function Home() {
 
   return (
     <>
-      <section
-        className="hero"
-        style={
-          {
-            ['--mb-hero-image' as string]: `url(${asset('assets/images/hero-cover.jpg')})`,
-          } as CSSProperties
-        }
-      >
+      <section className="hero">
         <div className="container hero-inner">
           <div>
             <p className="eyebrow" style={{ color: 'var(--mb-orange)' }}>
@@ -55,10 +42,21 @@ export function Home() {
             </div>
           </div>
         </div>
-        <div className="container-wide hero-strip" aria-hidden="true">
-          {gallery.map((src) => (
-            <img key={src} src={asset(src)} alt="" />
-          ))}
+
+        <div className="container-wide hero-ribbon">
+          <div className="hero-ribbon-copy">
+            <p>
+              <strong>{locale === 'ar' ? 'نبني المساحات.' : 'Building Spaces.'}</strong>{' '}
+              <span>{locale === 'ar' ? 'نصنع التجارب.' : 'Creating Experiences.'}</span>
+            </p>
+          </div>
+          <div className="hero-ribbon-media">
+            <img
+              src={asset(brandElements.heroStrip)}
+              alt=""
+              className="hero-ribbon-img"
+            />
+          </div>
         </div>
       </section>
 
@@ -73,15 +71,25 @@ export function Home() {
           </Reveal>
 
           <div className="service-grid home-services">
-            {previewServices.map((item, index) => (
-              <Reveal key={item.id} delay={(index + 1) as 1 | 2 | 3}>
-                <article className="service-card">
-                  <div className="index">0{index + 1}</div>
-                  <h3>{item.title}</h3>
-                  <p>{item.description}</p>
-                </article>
-              </Reveal>
-            ))}
+            {previewServices.map((item, index) => {
+              const visual = serviceVisuals[item.id as keyof typeof serviceVisuals]
+              return (
+                <Reveal key={item.id} delay={(index + 1) as 1 | 2 | 3}>
+                  <article className="service-card service-card--media">
+                    <div
+                      className={`service-card-media${
+                        visual.kind === 'cutout' ? ' is-cutout' : ''
+                      }`}
+                    >
+                      <img src={asset(visual.media)} alt="" />
+                    </div>
+                    <div className="index">0{index + 1}</div>
+                    <h3>{item.title}</h3>
+                    <p>{item.description}</p>
+                  </article>
+                </Reveal>
+              )
+            })}
           </div>
 
           <Reveal>
@@ -128,14 +136,7 @@ export function Home() {
               {t.home.clientsLead}
             </p>
           </Reveal>
-          <Reveal>
-            <div className="clients-panel">
-              <img
-                src={asset('assets/images/clients.jpg')}
-                alt={t.home.clientsTitle}
-              />
-            </div>
-          </Reveal>
+          <ClientsGrid />
         </div>
       </section>
 
@@ -143,7 +144,7 @@ export function Home() {
         className="cta-band"
         style={
           {
-            ['--mb-cta-image' as string]: `url(${asset('assets/images/cta.jpg')})`,
+            ['--mb-cta-image' as string]: `url(${asset(brandElements.exhibitionBooth)})`,
           } as CSSProperties
         }
       >

@@ -31,5 +31,7 @@ _vite_tmp
 # Large source design files (web assets live in public/)
 كل الصفحات/
 كل الصفحات.zip
+عناصر/
+_svg_preview/
 *.pdf
 logo خلفية شفافة.svg

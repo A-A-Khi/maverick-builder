@@ -1,19 +1,18 @@
 import { Link } from 'react-router-dom'
+import { ClientsGrid } from '../components/ClientsGrid'
 import { Reveal } from '../components/Reveal'
+import { brandElements } from '../data/elements'
 import { useLanguage } from '../i18n/LanguageContext'
 import { asset } from '../lib/asset'
 
 const tiles = [
-  { src: 'assets/images/gallery-1.jpg', className: 'g-wide' },
-  { src: 'assets/images/gallery-2.jpg', className: 'g-mid' },
-  { src: 'assets/images/gallery-3.jpg', className: 'g-mid' },
-  { src: 'assets/images/interior-detail.jpg', className: 'g-tall' },
-  { src: 'assets/images/gallery-4.jpg', className: 'g-mid' },
-  { src: 'assets/images/gallery-5.jpg', className: 'g-mid' },
-  { src: 'assets/images/service-fitout-gallery.jpg', className: 'g-wide' },
-  { src: 'assets/images/service-exhibition-gallery.jpg', className: 'g-wide' },
-  { src: 'assets/images/service-events-gallery.jpg', className: 'g-mid' },
-  { src: 'assets/images/renovation-detail.jpg', className: 'g-tall' },
+  { src: brandElements.interiorFurniture, className: 'g-wide', cutout: true },
+  { src: brandElements.fitoutKitchen, className: 'g-mid', cutout: false },
+  { src: brandElements.livingRoom, className: 'g-mid', cutout: false },
+  { src: brandElements.exhibitionBooth, className: 'g-tall', cutout: false },
+  { src: brandElements.diningRoom, className: 'g-mid', cutout: false },
+  { src: brandElements.interiorLounge, className: 'g-mid', cutout: false },
+  { src: brandElements.aboutVest, className: 'g-wide', cutout: true },
 ]
 
 export function Projects() {
@@ -38,7 +37,9 @@ export function Projects() {
           <div className="gallery-grid">
             {tiles.map((tile) => (
               <Reveal key={tile.src} as="article">
-                <figure className={tile.className}>
+                <figure
+                  className={`${tile.className}${tile.cutout ? ' gallery-cutout' : ''}`}
+                >
                   <img src={asset(tile.src)} alt="" />
                 </figure>
               </Reveal>
@@ -56,14 +57,7 @@ export function Projects() {
               {t.home.clientsLead}
             </p>
           </Reveal>
-          <Reveal>
-            <div className="clients-panel">
-              <img
-                src={asset('assets/images/clients.jpg')}
-                alt={t.projects.clientsTitle}
-              />
-            </div>
-          </Reveal>
+          <ClientsGrid />
           <div className="hero-actions" style={{ marginTop: '2rem' }}>
             <Link to="/contact" className="btn btn-primary">
               {t.nav.cta}

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Reveal } from '../components/Reveal'
+import { brandElements } from '../data/elements'
 import { useLanguage } from '../i18n/LanguageContext'
 import { asset } from '../lib/asset'
 
@@ -19,9 +20,9 @@ export function About() {
       <section className="section">
         <div className="container split">
           <Reveal>
-            <div className="split-media">
+            <div className="element-stage">
               <img
-                src={asset('assets/images/about-vest.jpg')}
+                src={asset(brandElements.aboutVest)}
                 alt={t.about.slogan}
               />
             </div>
@@ -29,7 +30,12 @@ export function About() {
           <Reveal delay={1}>
             <div>
               <p className="eyebrow">{t.meta.siteName}</p>
-              <h2 style={{ fontSize: 'clamp(1.8rem, 3vw, 2.6rem)', marginBottom: '1rem' }}>
+              <h2
+                style={{
+                  fontSize: 'clamp(1.8rem, 3vw, 2.6rem)',
+                  marginBottom: '1rem',
+                }}
+              >
                 {t.meta.tagline}
               </h2>
               <p className="lead" style={{ marginBottom: '1rem' }}>
@@ -46,7 +52,12 @@ export function About() {
           <Reveal>
             <div>
               <p className="eyebrow">{t.about.coverageTitle}</p>
-              <h2 style={{ fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', marginBottom: '1rem' }}>
+              <h2
+                style={{
+                  fontSize: 'clamp(1.6rem, 3vw, 2.2rem)',
+                  marginBottom: '1rem',
+                }}
+              >
                 {t.about.coverageTitle}
               </h2>
               <p className="lead" style={{ marginBottom: '1.5rem' }}>
@@ -58,9 +69,9 @@ export function About() {
             </div>
           </Reveal>
           <Reveal delay={1}>
-            <div className="split-media">
+            <div className="element-stage element-stage--cream element-stage--photo">
               <img
-                src={asset('assets/images/why-us.jpg')}
+                src={asset(brandElements.interiorLounge)}
                 alt={t.about.coverageTitle}
               />
             </div>

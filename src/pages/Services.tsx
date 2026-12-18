@@ -1,14 +1,7 @@
 import { Reveal } from '../components/Reveal'
+import { serviceVisuals, type ServiceVisualId } from '../data/elements'
 import { useLanguage } from '../i18n/LanguageContext'
 import { asset } from '../lib/asset'
-
-const mediaById: Record<string, string> = {
-  interior: 'assets/images/service-interior.jpg',
-  fitout: 'assets/images/service-fitout-gallery.jpg',
-  exhibition: 'assets/images/service-exhibition-gallery.jpg',
-  events: 'assets/images/service-events-gallery.jpg',
-  renovation: 'assets/images/service-renovation.jpg',
-}
 
 export function Services() {
   const { t } = useLanguage()
@@ -25,24 +18,31 @@ export function Services() {
 
       <section className="section">
         <div className="container">
-          {t.services.items.map((item, index) => (
-            <Reveal key={item.id}>
-              <article
-                className={`service-feature${index % 2 === 1 ? ' reverse' : ''}`}
-              >
-                <div className="service-feature-copy">
-                  <p className="eyebrow" style={{ color: 'var(--mb-orange)' }}>
-                    0{index + 1}
-                  </p>
-                  <h3>{item.title}</h3>
-                  <p>{item.description}</p>
-                </div>
-                <div className="service-feature-media">
-                  <img src={asset(mediaById[item.id])} alt={item.title} />
-                </div>
-              </article>
-            </Reveal>
-          ))}
+          {t.services.items.map((item, index) => {
+            const visual = serviceVisuals[item.id as ServiceVisualId]
+            return (
+              <Reveal key={item.id}>
+                <article
+                  className={`service-feature${index % 2 === 1 ? ' reverse' : ''}`}
+                >
+                  <div className="service-feature-copy">
+                    <p className="eyebrow" style={{ color: 'var(--mb-orange)' }}>
+                      0{index + 1}
+                    </p>
+                    <h3>{item.title}</h3>
+                    <p>{item.description}</p>
+                  </div>
+                  <div
+                    className={`service-feature-media element-stage${
+                      visual.kind === 'photo' ? ' element-stage--photo' : ''
+                    }`}
+                  >
+                    <img src={asset(visual.media)} alt={item.title} />
+                  </div>
+                </article>
+              </Reveal>
+            )
+          })}
         </div>
       </section>
     </>
